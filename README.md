@@ -8,14 +8,14 @@
 
 *Offline, Out-of-the-Box, Overleaf-Grade LaTeX Desktop Studio*
 
-[![Release](https://img.shields.io/github/v/release/Shukeke03/MyLaTeX?include_prereleases&style=flat-square&color=2563eb)](https://github.com/Shukeke03/MyLaTeX/releases)
-[![Platform](https://img.shields.io/badge/platform-macOS%20(Apple%20Silicon)%20%7C%20Windows%20x64-111827?style=flat-square)](https://github.com/Shukeke03/MyLaTeX/releases)
+[![Release](https://img.shields.io/github/v/release/Shukeke03/MyLaTeX?include_prereleases&style=flat-square&color=2563eb)](https://github.com/Shukeke03/MyLaTeX/releases/latest)
+[![Platform](https://img.shields.io/badge/platform-macOS%20(Apple%20Silicon)%20%7C%20Windows%20x64-111827?style=flat-square)](https://github.com/Shukeke03/MyLaTeX/releases/latest)
 [![Tauri](https://img.shields.io/badge/Tauri-2.x-24C8DB?style=flat-square&logo=tauri&logoColor=white)](https://v2.tauri.app/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
 [![Rust](https://img.shields.io/badge/Rust-2021-DEA584?style=flat-square&logo=rust&logoColor=black)](https://www.rust-lang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981?style=flat-square)](LICENSE)
 
-[核心特性](#-核心特性) · [界面预览](#-界面预览) · [下载安装](#-下载与安装) · [官方学术模板库](#-内置-12-套顶刊与顶会官方模板) · [从源码构建](#-从源码构建与开发) · [设计文档](#-设计文档与项目结构)
+[核心特性](#核心特性) · [界面预览](#界面预览) · [下载与安装](#下载与安装) · [Releases 下载页](https://github.com/Shukeke03/MyLaTeX/releases/latest) · [官方学术模板库](#内置-12-套顶刊与顶会官方模板) · [从源码构建](#从源码构建与开发) · [设计文档](#设计文档与项目结构)
 
 <br />
 
@@ -117,7 +117,7 @@
 
 ### macOS (Apple Silicon)
 
-1. 前往 [**GitHub Releases**](https://github.com/Shukeke03/MyLaTeX/releases/latest) 下载最新版本的 `MyLaTeX-*-macOS-arm64.dmg`（约 1.0 GB，已内嵌完整离线 TeX Live 2026 + `texlab` 引擎）。
+1. 前往 [**GitHub Releases (v0.1.0)**](https://github.com/Shukeke03/MyLaTeX/releases/latest)（或[**直接下载 `MyLaTeX-0.1.0-macOS-arm64.dmg`**](https://github.com/Shukeke03/MyLaTeX/releases/download/v0.1.0/MyLaTeX-0.1.0-macOS-arm64.dmg)，约 1.0 GB，已内嵌完整离线 TeX Live 2026 + `texlab` 引擎）。
 2. 双击 `.dmg` 镜像，将 **MyLaTeX.app** 拖入 **Applications（应用程序）** 文件夹。
 3. **首次启动说明（开源未签名应用）**：由于本开源项目未购买 Apple 开发者付费公证，macOS Gatekeeper 首次打开时可能会提示“已损坏”或“无法验证开发者”。请在终端执行以下单行命令移除隔离属性即可正常打开：
 
