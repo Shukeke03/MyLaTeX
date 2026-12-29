@@ -115,11 +115,18 @@
 
 ## 下载与安装
 
+前往 [**GitHub Releases (v0.1.0)**](https://github.com/Shukeke03/MyLaTeX/releases/latest) 选择对应平台的独立离线安装包（均已内嵌完整 TeX Live 2026 + `texlab` 运行时，**无需另行安装 MacTeX / MiKTeX**）：
+
+| 平台 | 版本类型 | 下载链接 | 体积 | 说明 |
+| :--- | :--- | :--- | :--- | :--- |
+| **macOS (Apple Silicon)** | 磁盘镜像 (`.dmg`) | [MyLaTeX-0.1.0-macOS-arm64.dmg](https://github.com/Shukeke03/MyLaTeX/releases/download/v0.1.0/MyLaTeX-0.1.0-macOS-arm64.dmg) | ~1.0 GB | 拖入 Applications 即可使用 |
+| **Windows (x64)** | 安装版 (`.exe`) | [MyLaTeX_0.1.0_x64-setup.exe](https://github.com/Shukeke03/MyLaTeX/releases/download/v0.1.0/MyLaTeX_0.1.0_x64-setup.exe) | ~442 MB | 推荐，向导安装并自动关联 `.tex` / `.bib` 文件 |
+| **Windows (x64)** | 绿色便携版 (`.zip`) | [MyLaTeX-0.1.0-Windows-x64-Portable.zip](https://github.com/Shukeke03/MyLaTeX/releases/download/v0.1.0/MyLaTeX-0.1.0-Windows-x64-Portable.zip) | ~621 MB | 免安装，解压后直接运行 `MyLaTeX.exe` |
+
 ### macOS (Apple Silicon)
 
-1. 前往 [**GitHub Releases (v0.1.0)**](https://github.com/Shukeke03/MyLaTeX/releases/latest)（或[**直接下载 `MyLaTeX-0.1.0-macOS-arm64.dmg`**](https://github.com/Shukeke03/MyLaTeX/releases/download/v0.1.0/MyLaTeX-0.1.0-macOS-arm64.dmg)，约 1.0 GB，已内嵌完整离线 TeX Live 2026 + `texlab` 引擎）。
-2. 双击 `.dmg` 镜像，将 **MyLaTeX.app** 拖入 **Applications（应用程序）** 文件夹。
-3. **首次启动说明（开源未签名应用）**：由于本开源项目未购买 Apple 开发者付费公证，macOS Gatekeeper 首次打开时可能会提示“已损坏”或“无法验证开发者”。请在终端执行以下单行命令移除隔离属性即可正常打开：
+1. 下载并双击 `MyLaTeX-0.1.0-macOS-arm64.dmg`，将 **MyLaTeX.app** 拖入 **Applications（应用程序）** 文件夹。
+2. **首次启动说明（开源未签名应用）**：由于本开源项目未购买 Apple 开发者付费公证，macOS Gatekeeper 首次打开时可能会提示“已损坏”或“无法验证开发者”。请在终端执行以下单行命令移除隔离属性即可正常打开：
 
 ```bash
 xattr -cr /Applications/MyLaTeX.app
@@ -127,8 +134,9 @@ xattr -cr /Applications/MyLaTeX.app
 
 ### Windows (x64)
 
-- 仓库内置了完整的 Windows 原生打包脚本（NSIS 安装包 + 绿色便携 ZIP）以及 GitHub Actions 自动构建工作流（[`.github/workflows/build-windows.yml`](.github/workflows/build-windows.yml)）。
-- 可在 Releases / Actions 构建产物中获取，或参考下方指南在本地 Windows 环境一键打包。
+- **安装版（推荐）**：下载并运行 `MyLaTeX_0.1.0_x64-setup.exe`，按向导完成安装即可，自动注册 `.tex` / `.bib` / `.cls` / `.sty` 文件关联。
+- **绿色便携版**：下载并解压 `MyLaTeX-0.1.0-Windows-x64-Portable.zip`，直接双击 `MyLaTeX.exe` 即可使用；如需双击 `.tex` 默认用 MyLaTeX 打开，可运行目录内的 `Register-TeX-Default-App.cmd`（无需管理员权限）。
+- **首次启动说明**：如 Windows SmartScreen 弹出“Windows 已保护你的电脑”，点击 **“更多信息” → “仍要运行”** 即可（开源应用未购买商业代码签名证书）。Windows 11 已自带 Edge WebView2 Runtime。
 
 ---
 
