@@ -1,0 +1,19 @@
+{
+  "name": "mylatex-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MyLaTeX — Offline, out-of-the-box Overleaf-grade LaTeX desktop IDE",
+  "scripts": {
+    "dev": "pnpm --filter @mylatex/desktop tauri dev",
+    "dev:web": "pnpm --filter @mylatex/desktop dev",
+    "build": "pnpm --filter @mylatex/desktop tauri build",
+    "build:web": "pnpm --filter @mylatex/desktop build",
+    "typecheck": "pnpm --filter @mylatex/desktop typecheck",
+    "test:rust": "cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml",
+    "test:ui": "pnpm build:web && node apps/desktop/tests/ui-audit.mjs ci",
+    "bundle:tex": "bash scripts/tex-bundler/build-offline-runtime.sh standard apps/desktop/src-tauri/bundled-runtime/texlive-runtime",
+    "bundle:tex:windows": "bash scripts/tex-bundler/build-offline-runtime-windows.sh",
+    "package:macos": "bash scripts/package-standalone-app.sh",
+    "package:windows": "bash scripts/package-windows-from-macos.sh"
+  }
+}

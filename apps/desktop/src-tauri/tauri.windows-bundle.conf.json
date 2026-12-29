@@ -1,0 +1,7 @@
+{
+  "bundle": {
+    "resources": {
+      "bundled-runtime/texlive-runtime-windows": "texlive-runtime"
+    }
+  }
+}
