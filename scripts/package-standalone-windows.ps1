@@ -25,7 +25,7 @@ if (-not (Test-Path (Join-Path $WinRuntime "bin\windows\pdflatex.exe"))) {
 Write-Host "[2/4] Building MyLaTeX Windows x64 NSIS Installer (with embedded TeX runtime)..."
 Push-Location $RepoRoot
 try {
-    pnpm --filter @mylatex/desktop tauri build --bundles nsis --config apps/desktop/src-tauri/tauri.windows-bundle.conf.json
+    pnpm --filter @mylatex/desktop tauri build --bundles nsis --config src-tauri/tauri.windows-bundle.conf.json
     if ($LASTEXITCODE -ne 0) { throw "tauri build failed" }
 }
 finally {

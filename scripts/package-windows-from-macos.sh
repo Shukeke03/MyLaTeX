@@ -55,7 +55,7 @@ pnpm --filter @mylatex/desktop tauri build \
   --runner cargo-xwin \
   --target x86_64-pc-windows-msvc \
   --bundles nsis \
-  --config apps/desktop/src-tauri/tauri.windows-bundle.conf.json
+  --config "${REPO_ROOT}/apps/desktop/src-tauri/tauri.windows-bundle.conf.json"
 
 TARGET_RELEASE="${REPO_ROOT}/apps/desktop/src-tauri/target/x86_64-pc-windows-msvc/release"
 EXE_BIN="${TARGET_RELEASE}/mylatex-desktop.exe"
@@ -93,16 +93,17 @@ if ! cp -cRp "${WIN_RUNTIME}" "${PORTABLE_DIR}/texlive-runtime" 2>/dev/null; the
 fi
 
 # One-click HKCU file-association registration helper for Portable users (no Admin required!)
-cat > "${PORTABLE_DIR}/设为默认TeX打开软件.cmd" <<'EOF'
+# Note: ASCII filenames + CRLF endings ensure zero mojibake in Windows Explorer & cmd.exe.
+cat > "${PORTABLE_DIR}/Register-TeX-Default-App.cmd" <<'EOF'
 @echo off
 chcp 65001 >nul
 set "APP_EXE=%~dp0MyLaTeX.exe"
 if not exist "%APP_EXE%" (
-  echo [错误] 未在当前目录找到 MyLaTeX.exe
+  echo [Error] MyLaTeX.exe not found in current folder.
   pause
   exit /b 1
 )
-echo 正在将 .tex / .ltx / .bib / .cls / .sty / .bst 默认打开方式关联至 MyLaTeX...
+echo Registering .tex / .ltx / .bib / .cls / .sty / .bst file associations to MyLaTeX...
 reg add "HKCU\Software\Classes\MyLaTeX.Document" /ve /d "LaTeX Document (MyLaTeX)" /f >nul
 reg add "HKCU\Software\Classes\MyLaTeX.Document\DefaultIcon" /ve /d "\"%APP_EXE%\",0" /f >nul
 reg add "HKCU\Software\Classes\MyLaTeX.Document\shell\open\command" /ve /d "\"%APP_EXE%\" \"%%1\"" /f >nul
@@ -110,12 +111,13 @@ for %%E in (.tex .ltx .bib .cls .sty .bst) do (
   reg add "HKCU\Software\Classes\%%E" /ve /d "MyLaTeX.Document" /f >nul
 )
 echo.
-echo [完成] 已成功关联！现在双击任意 .tex / .bib 文件即可用 MyLaTeX 打开。
-echo （若 Windows 11 首次弹窗询问打开方式，请选择 MyLaTeX 并勾选“始终”。）
+echo [Done] File associations registered! Double-click any .tex or .bib file to open in MyLaTeX.
+echo (If Windows 11 prompts once, choose MyLaTeX and click "Always".)
 pause
 EOF
+perl -pi -e 's/\r?\n/\r\n/g' "${PORTABLE_DIR}/Register-TeX-Default-App.cmd"
 
-cat > "${PORTABLE_DIR}/使用说明.txt" <<'EOF'
+cat > "${PORTABLE_DIR}/README-Windows.txt" <<'EOF'
 MyLaTeX Windows x64 离线独立版 — 开箱即用说明
 ==================================================
 
@@ -126,9 +128,10 @@ MyLaTeX Windows x64 离线独立版 — 开箱即用说明
    - 12 套官方原版顶刊与 CCF-A 会议模板（Springer Nature / Science / NeurIPS / ICML / ICLR / CVPR / ACL / AAAI / ACM / LNCS / IEEE TPAMI / Elsevier AI）
 3. 如需双击 .tex / .bib 文件默认用 MyLaTeX 打开：
    - 使用安装版 (MyLaTeX_*_x64-setup.exe) 时会自动注册；
-   - 使用便携版时，双击本目录下的「设为默认TeX打开软件.cmd」即可（无需管理员权限）。
+   - 使用便携版时，双击本目录下的 Register-TeX-Default-App.cmd 即可（无需管理员权限）。
 4. Windows 11 已自带 Edge WebView2；若在极旧的 Windows 10 上提示缺少 WebView2，请使用安装版或从微软官网安装 Evergreen WebView2 Runtime。
 EOF
+perl -pi -e 's/\r?\n/\r\n/g' "${PORTABLE_DIR}/README-Windows.txt"
 
 PORTABLE_ZIP="${DIST_OUT}/MyLaTeX-${VERSION}-Windows-x64-Portable.zip"
 rm -f "${PORTABLE_ZIP}"
